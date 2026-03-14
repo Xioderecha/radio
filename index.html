@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Watch Video</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+    }
+
+    /* ── 1. Permanent background image ── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      background-image: url('651505045_1987030332184001_1771053508024568111_n.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.75);
+      z-index: 0;
+    }
+
+    /* ── 2. Centered "Click Here" overlay on the image ── */
+    .play-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .play-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .play-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .play-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Circle with triangle inside */
+    .play-btn .circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .play-btn .triangle {
+      width: 0;
+      height: 0;
+      border-top: 18px solid transparent;
+      border-bottom: 18px solid transparent;
+      border-left: 30px solid #222;
+      margin-left: 5px;
+    }
+
+    .play-btn .label {
+      color: #fff;
+      font-size: 1.15rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Permanent background -->
+  <div class="bg"></div>
+
+  <!-- 2. Centered click overlay on the image -->
+  <div class="play-overlay">
+    <div class="play-btn" onclick="openVideo()">
+      <div class="circle">
+        <div class="triangle"></div>
+      </div>
+      <span class="label">Click Here</span>
+    </div>
+  </div>
+
+  <script>
+    // ── Change this to your full YouTube video URL ──
+    const YT_URL = 'https://www.youtube.com/watch?v=cStOvI74hQo';
+    // ────────────────────────────────────────────────
+
+    function openVideo() {
+      window.open(YT_URL, '_blank');
+    }
+  </script>
+
+</body>
+</html>
